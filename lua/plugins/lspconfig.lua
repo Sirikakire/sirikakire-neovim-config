@@ -22,6 +22,9 @@ return {
     opts = {
       ensure_installed = require("utils").lsp_servers,
       automatic_installation = true,
+      automatic_enable = {
+        exclude = { "solargraph" }, -- NOTE: Dùng ruby_lsp thay cho solargraph
+      },
     }
   },
   {

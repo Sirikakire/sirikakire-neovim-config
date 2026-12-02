@@ -1,5 +1,8 @@
 return   {
   "OXY2DEV/markview.nvim",
+  -- NOTE: Tạm ghim commit (2026-11-17). Các commit e22d67e, d6b8699 (01-02/12/2026) dùng `!` thay vì `not`
+  -- gây lỗi cú pháp Lua khi render (vd: hover <leader>k). Xoá dòng này khi upstream đã sửa
+  commit = "a6dbc5a4a4828b474c81fbcec11546cbd9000e3b",
   lazy = false,
   ft = { "markdown", "md", "quarto", "norg", "rmd", "org", "vimwiki", "Avante" },
   opts = {
