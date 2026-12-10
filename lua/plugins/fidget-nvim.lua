@@ -33,7 +33,13 @@ return {
           priority = 30,              -- Ordering priority for LSP notification group
           skip_history = true,        -- Whether progress notifications should be omitted from history
           format_message =            -- How to format a progress message
-            require("fidget.progress.display").default_format_message,
+            function(msg)
+              -- NOTE: ruby-lsp-rails gửi "% completed" (percentage = nil) khi chạy migration → thay bằng message mặc định.
+              if msg.percentage == nil and msg.message and msg.message:match("^%%%s*completed$") then
+                msg = vim.tbl_extend("force", msg, { message = msg.done and "Completed" or "In progress..." })
+              end
+              return require("fidget.progress.display").default_format_message(msg)
+            end,
           format_annote =             -- How to format a progress annotation
             function(msg) return msg.title end,
           format_group_name =         -- How to format a progress notification group's name
